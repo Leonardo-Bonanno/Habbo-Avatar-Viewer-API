@@ -14,7 +14,7 @@ export async function getFullProfile(nickname) {
   const rawGroups = await habboRepository.getGroups(profile.uniqueId);
 
   const badges = await processBadges(profile.uniqueId, rawBadges, nickname);
-  const ach = processAchievements(rawAch);
+  const achievements = processAchievements(rawAch);
   const friends = identifyFriends(rawFriends);
   const enrichedRooms = attachGroupBadgeToRooms(rawRooms, rawGroups);
 
