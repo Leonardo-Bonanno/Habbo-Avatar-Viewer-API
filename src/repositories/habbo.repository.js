@@ -1,34 +1,39 @@
 import * as habboApi from "../integrations/habbo.api.js";
 
-async function getProfile(name) {
-  return habboApi.fetchProfile(name);
+async function getUserProfile(name) {
+  return habboApi.fetchUserProfile(name);
 }
 
-async function getBadges(uniqueId) {
-  return habboApi.fetchBadges(uniqueId);
+async function getUserBadges(uniqueId) {
+  return habboApi.fetchUserBadges(uniqueId);
 }
 
-async function getFriends(uniqueId) {
-  return habboApi.fetchFriends(uniqueId);
+async function getUserFriends(uniqueId) {
+  return habboApi.fetchUserFriends(uniqueId);
 }
 
-async function getRooms(uniqueId) {
-  return habboApi.fetchRooms(uniqueId);
+async function getUserRooms(uniqueId) {
+  return habboApi.fetchUserRooms(uniqueId);
 }
 
-async function getGroups(uniqueId) {
-  return habboApi.fetchGroups(uniqueId);
+async function getUserGroups(uniqueId) {
+  return habboApi.fetchUserGroups(uniqueId);
 }
 
-async function getAch(uniqueId) {
-  return habboApi.fetchAch(uniqueId);
+async function getUserAchievements(uniqueId) {
+  return habboApi.fetchUserAchievements(uniqueId);
+}
+
+async function getAchievements() {
+  return habboApi.fetchAchievements();
 }
 
 export default {
-  getProfile,
-  getBadges,
-  getFriends,
-  getRooms,
-  getGroups,
-  getAch
+  getUserProfile,
+  getUserBadges,
+  getUserFriends,
+  getUserRooms,
+  getUserGroups,
+  getUserAchievements,
+  getAchievements
 };

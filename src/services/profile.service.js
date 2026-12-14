@@ -6,15 +6,15 @@ import { identifyRooms, attachGroupBadgeToRooms } from "./rooms.service.js";
 import { identifyGroups } from "./groups.service.js";
 
 export async function getFullProfile(nickname) {
-  const profile = await habboRepository.getProfile(nickname);
-  const rawBadges = await habboRepository.getBadges(profile.uniqueId);
-  const rawAch = await habboRepository.getAch(profile.uniqueId);
-  const rawFriends = await habboRepository.getFriends(profile.uniqueId);
-  const rawRooms = await habboRepository.getRooms(profile.uniqueId);
-  const rawGroups = await habboRepository.getGroups(profile.uniqueId);
+  const profile = await habboRepository.getUserProfile(nickname);
+  const rawBadges = await habboRepository.getUserBadges(profile.uniqueId);
+  const rawAch = await habboRepository.getUserAchievements(profile.uniqueId);
+  const rawFriends = await habboRepository.getUserFriends(profile.uniqueId);
+  const rawRooms = await habboRepository.getUserRooms(profile.uniqueId);
+  const rawGroups = await habboRepository.getUserGroups(profile.uniqueId);
 
   const badges = await processBadges(profile.uniqueId, rawBadges, nickname);
-  const achievements = processAchievements(rawAch);
+  const achievements = await processAchievements(rawAch);
   const friends = identifyFriends(rawFriends);
   const enrichedRooms = attachGroupBadgeToRooms(rawRooms, rawGroups);
 
