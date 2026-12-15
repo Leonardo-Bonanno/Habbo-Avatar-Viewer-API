@@ -5,9 +5,12 @@
       "type": "node",
       "request": "launch",
       "name": "Debug Backend",
+      "runtimeExecutable": "nodemon",
       "program": "${workspaceFolder}/server.js",
-      "skipFiles": ["<node_internals>/**"],
-      "runtimeExecutable": "nodemon"
+      "restart": true,
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"]
     }
   ]
 }

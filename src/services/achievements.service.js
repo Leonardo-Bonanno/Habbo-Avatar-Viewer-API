@@ -1,16 +1,21 @@
 import habboRepository from "../repositories/habbo.repository.js";
 
 export function countAchievementLevels(achievements = []) {
-  return achievements.reduce((sum, a) => sum + Number(a.level || 0), 0);
+    return achievements.reduce(
+        (sum, a) => sum + Number(a.level || 0),
+        0
+    );
 }
 
-export async function processAchievements(achievements = []) {
+export async function processUserAchievements(achievements = []) {
+
+    const userAchievements = achievements ?? achievements;
 
     const achievementsList = await habboRepository.getAchievements();
 
     const mappedAchievements = mapUserAchievements(
         achievementsList,
-        achievements
+        userAchievements
     );
 
     const groupedAchievements = {
@@ -26,10 +31,19 @@ export async function processAchievements(achievements = []) {
             const category = item.category ?? "uncategorized";
 
             if (!groupedAchievements.enabled[category]) {
-                groupedAchievements.enabled[category] = [];
+                groupedAchievements.enabled[category] = {
+                    achievements: [],
+                    currentLevels: 0,
+                    maxLevels: 0
+                };
             }
 
-            groupedAchievements.enabled[category].push(item);
+            const categoryGroup = groupedAchievements.enabled[category];
+
+            categoryGroup.achievements.push(item);
+
+            categoryGroup.currentLevels += item.userProgress.currentLevel;
+            categoryGroup.maxLevels += item.levels;
 
         } else if (state === "ARCHIVED") {
             groupedAchievements.archived.push(item);
@@ -48,15 +62,10 @@ export async function processAchievements(achievements = []) {
 }
 
 export function mapUserAchievements(achievementsList, userAchievements) {
-    const userItems = [
-        ...Object.values(userAchievements?.enabled ?? {}).flat(),
-        ...(userAchievements?.archived ?? []),
-        ...(userAchievements?.disabled ?? [])
-    ];
 
     const userMap = new Map(
-        userItems.map(item => [
-            item.achievement.id,
+        userAchievements.map(item => [
+            String(item.achievement.id),
             item
         ])
     );
@@ -64,7 +73,9 @@ export function mapUserAchievements(achievementsList, userAchievements) {
     return achievementsList.map(item => {
         const achievement = item.achievement;
 
-        const userAchievement = userMap.get(achievement.id);
+        const userAchievement = userMap.get(
+            String(achievement.id)
+        );
 
         const currentLevel = userAchievement?.level ?? 0;
         const currentScore = userAchievement?.score ?? 0;
